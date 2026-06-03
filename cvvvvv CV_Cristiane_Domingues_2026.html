@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cristiane Domingues — Product Manager</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --black: #0f0f0f;
+  --white: #fafaf8;
+  --gray: #666;
+  --gray-light: #e8e6e0;
+  --gray-bg: #f4f3ef;
+  --accent: #2a2a2a;
+  --green: #2d5a3d;
+  --green-bg: #eef4f0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--white);
+  color: var(--black);
+  line-height: 1.65;
+  font-size: 16px;
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: rgba(250,250,248,0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--gray-light);
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+}
+
+.nav-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--black);
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 13px;
+  color: var(--gray);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover { color: var(--black); }
+
+/* HERO */
+.hero {
+  padding: 120px 40px 80px;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.hero-eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 24px;
+  height: 1px;
+  background: var(--gray);
+}
+
+h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(42px, 7vw, 72px);
+  font-weight: 400;
+  line-height: 1.05;
+  margin-bottom: 24px;
+  letter-spacing: -0.02em;
+}
+
+h1 em {
+  font-style: italic;
+  color: var(--gray);
+}
+
+.hero-desc {
+  font-size: 18px;
+  color: var(--gray);
+  max-width: 560px;
+  line-height: 1.7;
+  margin-bottom: 36px;
+}
+
+.hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 40px;
+}
+
+.tag {
+  font-size: 12px;
+  padding: 5px 14px;
+  border-radius: 100px;
+  border: 1px solid var(--gray-light);
+  color: var(--gray);
+}
+
+.hero-cta {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 12px 28px;
+  border-radius: 100px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.2s;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-dark { background: var(--black); color: var(--white); }
+.btn-dark:hover { background: #333; }
+.btn-outline { border: 1px solid var(--gray-light); color: var(--black); background: transparent; }
+.btn-outline:hover { background: var(--gray-bg); }
+
+.hero-divider {
+  border: none;
+  border-top: 1px solid var(--gray-light);
+  margin: 64px 0 0;
+}
+
+/* SECTIONS */
+section {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 64px 40px;
+  border-bottom: 1px solid var(--gray-light);
+}
+
+section:last-of-type { border-bottom: none; }
+
+.section-label {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-bottom: 36px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--gray-light);
+}
+
+h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(26px, 4vw, 38px);
+  font-weight: 400;
+  line-height: 1.15;
+  margin-bottom: 20px;
+}
+
+/* SOBRE */
+.sobre-text {
+  font-size: 17px;
+  line-height: 1.8;
+  color: var(--accent);
+  max-width: 700px;
+}
+
+.sobre-text strong {
+  color: var(--black);
+  font-weight: 500;
+}
+
+/* CLIENTES */
+.clientes-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.cliente-pill {
+  font-size: 13px;
+  font-weight: 500;
+  padding: 7px 18px;
+  border-radius: 100px;
+  background: var(--gray-bg);
+  color: var(--black);
+}
+
+/* EXPERIÊNCIA */
+.exp-list { display: flex; flex-direction: column; gap: 40px; }
+
+.exp-item {}
+
+.exp-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 4px;
+  flex-wrap: wrap;
+}
+
+.exp-role {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--black);
+}
+
+.exp-date {
+  font-size: 12px;
+  color: var(--gray);
+  white-space: nowrap;
+  padding-top: 2px;
+}
+
+.exp-company {
+  font-size: 14px;
+  color: var(--gray);
+  margin-bottom: 10px;
+}
+
+.exp-desc {
+  font-size: 14px;
+  color: var(--accent);
+  line-height: 1.75;
+  margin-bottom: 10px;
+}
+
+.exp-bullets {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.exp-bullets li {
+  font-size: 13.5px;
+  color: var(--gray);
+  line-height: 1.65;
+  padding-left: 14px;
+  position: relative;
+}
+
+.exp-bullets li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: #bbb;
+  font-size: 11px;
+  top: 3px;
+}
+
+.exp-divider {
+  border: none;
+  border-top: 1px solid var(--gray-light);
+  margin-top: 40px;
+}
+
+/* HABILIDADES */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+.skill-card {
+  background: var(--gray-bg);
+  border-radius: 14px;
+  padding: 20px 22px;
+}
+
+.skill-card h4 {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-bottom: 12px;
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.skill-tag {
+  font-size: 12px;
+  padding: 4px 12px;
+  border-radius: 100px;
+  background: var(--white);
+  color: var(--black);
+  border: 1px solid var(--gray-light);
+}
+
+/* FORMAÇÃO */
+.edu-list { display: flex; flex-direction: column; gap: 20px; }
+
+.edu-item {}
+.edu-degree { font-size: 15px; font-weight: 500; margin-bottom: 2px; }
+.edu-school { font-size: 13px; color: var(--gray); }
+
+/* IDIOMAS */
+.lang-grid {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.lang-item {
+  background: var(--gray-bg);
+  border-radius: 12px;
+  padding: 16px 22px;
+  min-width: 160px;
+}
+
+.lang-name { font-size: 14px; font-weight: 500; margin-bottom: 3px; }
+.lang-level { font-size: 12px; color: var(--gray); }
+
+/* CERTIFICADOS */
+.cert-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cert-item {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.cert-item::before {
+  content: '·';
+  color: var(--gray);
+  flex-shrink: 0;
+}
+
+.cert-name { color: var(--black); }
+.cert-org { color: var(--gray); font-size: 13px; }
+
+/* CONTATO */
+.contact-section {
+  background: var(--black);
+  color: var(--white);
+  padding: 72px 40px;
+  text-align: center;
+}
+
+.contact-section h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(28px, 5vw, 48px);
+  font-weight: 400;
+  margin-bottom: 12px;
+  color: var(--white);
+}
+
+.contact-section p {
+  color: #999;
+  font-size: 16px;
+  margin-bottom: 32px;
+  max-width: 400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.contact-links {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn-white { background: var(--white); color: var(--black); }
+.btn-white:hover { background: #eee; }
+.btn-ghost { border: 1px solid #444; color: var(--white); background: transparent; }
+.btn-ghost:hover { background: #1a1a1a; }
+
+@media (max-width: 600px) {
+  nav { padding: 0 20px; }
+  .nav-links { display: none; }
+  .hero, section { padding-left: 20px; padding-right: 20px; }
+  .hero { padding-top: 90px; }
+  .contact-section { padding: 56px 20px; }
+  .exp-meta { flex-direction: column; gap: 2px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-name">Cristiane Domingues</a>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#experiencia">Experiência</a></li>
+    <li><a href="#habilidades">Habilidades</a></li>
+    <li><a href="#formacao">Formação</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <p class="hero-eyebrow">Disponível para novas oportunidades</p>
+  <h1>Cristiane<br>Domingues<br><em>Product Manager</em></h1>
+  <p class="hero-desc">10 anos em e-commerce e produtos digitais. Especialista em VTEX, metodologias ágeis e gestão de contas com marcas líderes de mercado.</p>
+  <div class="hero-tags">
+    <span class="tag">Product Manager</span>
+    <span class="tag">E-commerce</span>
+    <span class="tag">VTEX</span>
+    <span class="tag">Agile · Scrum · Kanban</span>
+    <span class="tag">Customer Success</span>
+    <span class="tag">São Paulo, SP</span>
+  </div>
+  <div class="hero-cta">
+    <a href="mailto:crisdomingues85@gmail.com" class="btn btn-dark">Entrar em contato</a>
+    <a href="https://www.linkedin.com/in/crisdomingues" target="_blank" class="btn btn-outline">Ver LinkedIn</a>
+  </div>
+  <hr class="hero-divider">
+</div>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <p class="section-label">Sobre</p>
+  <p class="sobre-text">
+    Especialista em produtos digitais e e-commerce com <strong>10 anos de experiência</strong>, tendo atuado em projetos para marcas como <strong>ASICS, Dengo, Smart Fit, Cinemark, WAP, Mondial e Lojas Rede</strong>.
+    <br><br>
+    Trajetória em agências digitais e consultorias de tecnologia, com visão 360° do ecossistema de e-commerce — do planejamento técnico à entrega com foco no cliente. O que me move é entregar projetos que realmente funcionam para quem usa: com processo, cuidado e atenção aos detalhes que fazem diferença no resultado.
+    <br><br>
+    Aberta a oportunidades em <strong>Product Management, E-commerce Management ou Customer Success</strong>.
+  </p>
+
+  <div style="margin-top: 36px;">
+    <p style="font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray); margin-bottom: 14px;">Marcas atendidas</p>
+    <div class="clientes-grid">
+      <span class="cliente-pill">ASICS</span>
+      <span class="cliente-pill">Dengo Chocolates</span>
+      <span class="cliente-pill">Smart Fit</span>
+      <span class="cliente-pill">Cinemark</span>
+      <span class="cliente-pill">WAP</span>
+      <span class="cliente-pill">Mondial</span>
+      <span class="cliente-pill">Lojas Rede</span>
+      <span class="cliente-pill">Aiwa</span>
+      <span class="cliente-pill">Kumon</span>
+      <span class="cliente-pill">Prudential</span>
+      <span class="cliente-pill">ByNV</span>
+      <span class="cliente-pill">Damásio Educacional</span>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIÊNCIA -->
+<section id="experiencia">
+  <p class="section-label">Experiência Profissional</p>
+
+  <div class="exp-list">
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <span class="exp-role">Senior Account Manager | Product Manager</span>
+        <span class="exp-date">Dez 2021 – Mar 2026 · 4a 4m</span>
+      </div>
+      <p class="exp-company">B8one — Consultoria de Negócios Digitais · São Paulo, SP</p>
+      <p class="exp-desc">Gestão de carteira de clientes de médio e grande porte em e-commerce, com foco em entregas digitais na plataforma VTEX. Clientes: ASICS, Dengo, WAP, Lojas Rede, Mondial, Aiwa e outros.</p>
+      <ul class="exp-bullets">
+        <li>Planejamento e priorização de demandas junto a times de desenvolvimento, design e UX</li>
+        <li>Gestão de sprints, backlog e cronogramas com metodologia Scrum/Kanban</li>
+        <li>Alinhamento com stakeholders para validação de entregas e definição de roadmap</li>
+        <li>Análise de fluxos de navegação e identificação de gargalos para melhoria de conversão</li>
+        <li>Gerenciamento simultâneo de múltiplos clientes e projetos em paralelo</li>
+        <li>Ferramentas: Jira · Azure DevOps · Monday · Confluence</li>
+      </ul>
+    </div>
+
+    <hr class="exp-divider" style="margin-top:0;">
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <span class="exp-role">Account Manager</span>
+        <span class="exp-date">Jan 2021 – Nov 2021 · 11m</span>
+      </div>
+      <p class="exp-company">Grupo MD | Make a Difference · São Paulo, SP</p>
+      <p class="exp-desc">Gestão de contas em agência de comunicação com clientes como Prudential, Kumon e Smart Fit. Briefings, alinhamento com times de criação e mídia, acompanhamento de cronogramas e veiculação offline e online.</p>
+    </div>
+
+    <hr class="exp-divider" style="margin-top:0;">
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <span class="exp-role">Project Manager</span>
+        <span class="exp-date">Ago 2020 – Jan 2021 · 6m</span>
+      </div>
+      <p class="exp-company">Agência 2B Digital · São Paulo, SP</p>
+      <p class="exp-desc">Gerenciamento de projetos de e-commerce na plataforma VTEX — implantações do zero e migrações de tecnologia. Reuniões com stakeholders, alinhamento com times de design e tecnologia e resolução de problemas ao longo do ciclo de entrega.</p>
+    </div>
+
+    <hr class="exp-divider" style="margin-top:0;">
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <span class="exp-role">Key Account Manager</span>
+        <span class="exp-date">Set 2018 – Ago 2020 · 2a</span>
+      </div>
+      <p class="exp-company">DRIVEN.CX · São Paulo, SP</p>
+      <p class="exp-desc">Gestão de carteira de clientes de e-commerce em regime de ongoing — melhorias contínuas, correção de bugs e implementação de funcionalidades. Análise de navegação, briefings e acompanhamento via Jira e Runrun.it. Clientes: WokGrill, Clóvis, Sawary, ByNV, Caos.</p>
+    </div>
+
+    <hr class="exp-divider" style="margin-top:0;">
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <span class="exp-role">Assistente de Marketing</span>
+        <span class="exp-date">Mar 2018 – Set 2018 · 7m</span>
+      </div>
+      <p class="exp-company">Brascin · São Paulo, SP</p>
+      <p class="exp-desc">Comunicação interna e endomarketing. Calendário sazonal, materiais para eventos internos, e-mails de comunicados e produção de brindes em datas comemorativas.</p>
+    </div>
+
+    <hr class="exp-divider" style="margin-top:0;">
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <span class="exp-role">Assistente de Marketing</span>
+        <span class="exp-date">Fev 2017 – Fev 2018 · 1a</span>
+      </div>
+      <p class="exp-company">D'pil Brasil · São Paulo, SP</p>
+      <p class="exp-desc">Gestão de redes sociais para rede de franquias: layouts de campanha, redação de legendas e agendamento via mLabs. Papelaria para novos franqueados, materiais institucionais e calendário editorial.</p>
+    </div>
+
+    <hr class="exp-divider" style="margin-top:0;">
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <span class="exp-role">Estagiária de Marketing</span>
+        <span class="exp-date">Jun 2015 – Dez 2016 · 1a 7m</span>
+      </div>
+      <p class="exp-company">Damásio Educacional · São Paulo, SP</p>
+      <p class="exp-desc">Criação de materiais de mídia offline para a rede e franquias: panfletos, outdoors, adesivagem de veículos, stands e camisetas, seguindo identidade visual e diretrizes de cada campanha semestral.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- HABILIDADES -->
+<section id="habilidades">
+  <p class="section-label">Habilidades</p>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <h4>Gestão de Produtos</h4>
+      <div class="skill-tags">
+        <span class="skill-tag">Product Management</span>
+        <span class="skill-tag">Gestão de Backlog</span>
+        <span class="skill-tag">Roadmap</span>
+        <span class="skill-tag">Briefing</span>
+        <span class="skill-tag">Customer Success</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <h4>E-commerce</h4>
+      <div class="skill-tags">
+        <span class="skill-tag">VTEX</span>
+        <span class="skill-tag">E-commerce</span>
+        <span class="skill-tag">Jornada do Cliente</span>
+        <span class="skill-tag">Conversão</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <h4>Metodologias</h4>
+      <div class="skill-tags">
+        <span class="skill-tag">Scrum</span>
+        <span class="skill-tag">Kanban</span>
+        <span class="skill-tag">Metodologias Ágeis</span>
+        <span class="skill-tag">Gestão de Sprints</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <h4>Ferramentas</h4>
+      <div class="skill-tags">
+        <span class="skill-tag">Jira</span>
+        <span class="skill-tag">Azure DevOps</span>
+        <span class="skill-tag">Monday</span>
+        <span class="skill-tag">Confluence</span>
+        <span class="skill-tag">Trello</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <h4>Relacionamento</h4>
+      <div class="skill-tags">
+        <span class="skill-tag">Gestão de Contas</span>
+        <span class="skill-tag">Stakeholders</span>
+        <span class="skill-tag">Resolução de Conflitos</span>
+        <span class="skill-tag">Comunicação</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMAÇÃO -->
+<section id="formacao">
+  <p class="section-label">Formação Acadêmica</p>
+  <div class="edu-list">
+    <div class="edu-item">
+      <p class="edu-degree">Bacharel em Publicidade e Propaganda</p>
+      <p class="edu-school">Universidade Anhembi Morumbi · 2013 – 2016</p>
+    </div>
+    <div class="edu-item">
+      <p class="edu-degree">Técnico em Administração de Empresas</p>
+      <p class="edu-school">ETEC — Escola Técnica Estadual de São Paulo · 2011 – 2012</p>
+    </div>
+  </div>
+
+  <div style="margin-top: 48px;">
+    <p class="section-label">Idiomas</p>
+    <div class="lang-grid">
+      <div class="lang-item">
+        <p class="lang-name">Português</p>
+        <p class="lang-level">Nativo</p>
+      </div>
+      <div class="lang-item">
+        <p class="lang-name">Inglês</p>
+        <p class="lang-level">B1 — em progresso</p>
+      </div>
+      <div class="lang-item">
+        <p class="lang-name">Italiano</p>
+        <p class="lang-level">Básico — em progresso</p>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top: 48px;">
+    <p class="section-label">Certificados Relevantes</p>
+    <div class="cert-list">
+      <div class="cert-item">
+        <span class="cert-name">VTEX Project</span>
+        <span class="cert-org">— VTEX, 2020</span>
+      </div>
+      <div class="cert-item">
+        <span class="cert-name">Customer Success</span>
+        <span class="cert-org">— Sebrae, 2019</span>
+      </div>
+      <div class="cert-item">
+        <span class="cert-name">Métodos Ágeis e Aplicação no dia a dia</span>
+        <span class="cert-org">— Wululu, 2020</span>
+      </div>
+      <div class="cert-item">
+        <span class="cert-name">Copywriting: Marca Pessoal + Storytelling</span>
+        <span class="cert-org">— Domestika, 2021</span>
+      </div>
+      <div class="cert-item">
+        <span class="cert-name">Google Analytics</span>
+        <span class="cert-org">— Google, 2019</span>
+      </div>
+      <div class="cert-item">
+        <span class="cert-name">Inbound Marketing · Outbound Marketing · Marketing de Conteúdo</span>
+        <span class="cert-org">— Ion Interactive</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato" style="border-bottom:none; padding:0;">
+  <div class="contact-section">
+    <h2>Vamos conversar?</h2>
+    <p>Aberta a oportunidades em Product Management, E-commerce e Customer Success.</p>
+    <div class="contact-links">
+      <a href="mailto:crisdomingues85@gmail.com" class="btn btn-white">crisdomingues85@gmail.com</a>
+      <a href="https://www.linkedin.com/in/crisdomingues" target="_blank" class="btn btn-ghost">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
